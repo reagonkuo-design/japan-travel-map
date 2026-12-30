@@ -34,7 +34,8 @@ jobs:
           python - <<'PY'
           import json,os
           w=json.load(open('out/weather.json'))
-          assert len(w['city'])==32 and len(w['h3'])==32 and os.path.getsize('out/cloud.webp')>100000
+          n=open(os.environ['GITHUB_WORKSPACE']+'/data.js',encoding='utf8').read().count("\n{id:'")
+          assert n>=32 and len(w['city'])==n and len(w['h3'])==n and os.path.getsize('out/cloud.webp')>100000
           PY
           cp out/weather.json out/cloud.webp out/flow.png out/snow.png "$GITHUB_WORKSPACE/"
       - name: 天氣抓不到時，排程停在這裡，保留線上版本
