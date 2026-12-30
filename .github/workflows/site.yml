@@ -1,0 +1,50 @@
+name: 更新天氣並發布網站
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 1-22/3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 產生最新天氣與雲圖
+        id: wx
+        continue-on-error: true
+        run: |
+          pip install -q numpy scipy pillow eccodes eccodeslib eckitlib fckitlib
+          mkdir -p "$RUNNER_TEMP/wx/out" && cd "$RUNNER_TEMP/wx"
+          python "$GITHUB_WORKSPACE/tools/weather.py" "$GITHUB_WORKSPACE" out
+          python - <<'PY'
+          import json,os
+          w=json.load(open('out/weather.json'))
+          assert len(w['city'])==32 and len(w['h3'])==32 and os.path.getsize('out/cloud.webp')>100000
+          PY
+          cp out/weather.json out/cloud.webp out/flow.png out/snow.png "$GITHUB_WORKSPACE/"
+      - name: 天氣抓不到時，排程停在這裡，保留線上版本
+        if: steps.wx.outcome == 'failure' && github.event_name == 'schedule'
+        run: exit 1
+      - name: 整理網站檔案
+        run: |
+          mkdir _site
+          cp -r *.html *.js *.json *.png *.webp logo t _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: d
+        uses: actions/deploy-pages@v4
