@@ -1,0 +1,45 @@
+name: 更新 Google 房價
+on:
+  workflow_dispatch:
+    inputs:
+      in:
+        description: 入住日，例如 2027-03-05
+        required: true
+      out:
+        description: 退房日，例如 2027-03-08
+        required: true
+      pax:
+        description: 大人人數
+        default: '2'
+      cities:
+        description: 城市，用頓號分開。每個城市用掉 1 次額度，一次最多 45 個
+        default: 東京、大阪、京都、札幌、福岡、沖繩
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: hotels
+jobs:
+  hotels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 查各訂房網最低價
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          IN: ${{ inputs.in }}
+          OUT_DATE: ${{ inputs.out }}
+          PAX: ${{ inputs.pax }}
+          CITIES: ${{ inputs.cities }}
+        run: python3 tools/hotels.py .
+      - name: 存檔並更新網站
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add hp.json
+          git diff --cached --quiet || git commit -m "更新 Google 房價"
+          git pull --rebase && git push
+          gh workflow run site.yml --ref main
