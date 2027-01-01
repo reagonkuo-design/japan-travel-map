@@ -7,7 +7,7 @@ if(!/^https:\/\//.test(BASE)||!OUT)throw Error('用法：node tools/city.cjs htt
 const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const src=['map','data','more','art','guide','trip','cam','food','kid2','metro','city2','kid3','ktrip','slug'].map(f=>rd(f+'.js')).join('\n;');
 const box={window:{},document:{}};
-const D=vm.runInNewContext(src+'\n;({PREF,C,DUR,HR,HOT,SAKURA,MOMIJI,SKI,FEST,FX2,FX3,FRT,KS,KD,TRIP,TK,AX,PASS,KID,KID2,KF})',box),SLUG=box.window.SLUG,L=JSON.parse(rd('live.json'));
+const D=vm.runInNewContext(src+'\n;({PREF,C,DUR,HR,HOT,DISH,DCAT,G,SAKURA,MOMIJI,SKI,FEST,FX2,FX3,FRT,KS,KD,TRIP,TK,AX,PASS,KID,KID2,KF})',box),SLUG=box.window.SLUG,L=JSON.parse(rd('live.json'));
 const C=D.C,by=id=>C.find(c=>c.id===id);
 const miss=C.filter(c=>!/^[a-z-]+$/.test(SLUG[c.id]||''));if(miss.length)throw Error('slug.js 缺城市代號：'+miss.map(c=>c.id+' '+c.n));
 if(new Set(C.map(c=>SLUG[c.id])).size!==C.length)throw Error('slug.js 有重複的代號');
@@ -19,25 +19,38 @@ const gm=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponen
 const a=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const RN={中國:'中國地方'},reg=c=>RN[c.r]||c.r,REG=[...new Set(C.map(c=>c.r))];
 const join=(A,n)=>A.slice(0,n).join('、');
+/* 連到大地圖：#代號/頁籤/名稱，沒收錄在大地圖的地點加 @緯度,經度。頁籤：kid see plan eat bed traf */
+const mapu=(up,c,t='see',n='',la=0,lo=0)=>`${up}../#${c.id}/${t}${n?'/'+encodeURIComponent(n)+(la?`@${la},${lo}`:''):''}`;
+const pin=(c,t,s,la,lo)=>`<a class="pl" href="${esc(mapu('../',c,t,s.n,la,lo))}" title="在大地圖上看">${esc(s.n)}</a>`;
+const ic=(k,w=1.9)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="${w}" d="${D.G[k]||D.G.pin}"/></svg>`;
+const kic=k=>`<span class="kic" style="background:${D.KD[k]?.[1]||'#4a6a7d'}">${ic(D.KD[k]?k:D.G[k]?k:'pin')}</span>`;
+const dish=t=>{const d=D.DISH[D.DCAT(t)];return d?`<svg class="dish" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${d[0]}"/>${d[1]}</svg>`:''};
+/* 段落標題：圖示、標題、右側小字。顏色由 section 的 --c 決定 */
+const head=(icon,t,sub='')=>`<header class="sh"><span class="si">${ic(icon,1.7)}</span><div><h2>${esc(t)}</h2>${sub?`<p>${sub}</p>`:''}</div></header>`;
+const FR=(()=>{const f=path.join(__dirname,'citymap/frame.json');return fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{}})();
 const nolink=s=>(s||'').replace(/[，、]?票價請查連結/g,'').trim();
 
 const kids=c=>[...(D.KID[c.id]||[]),...(D.KID2[c.id]||[])].map(e=>{const[n,j,k,io,age,d,xy]=e.split('|'),[la,lo]=(xy||'').split(',').map(Number);return{n,j,k,io,age,d,la,lo}})
  .filter((s,i,A)=>!A.slice(0,i).some(o=>o.j===s.j||o.n===s.n||(s.la&&o.la&&o.k===s.k&&Math.hypot(o.la-s.la,o.lo-s.lo)<.0035)));
 const spots=c=>{const h=(D.HR[c.id]||'').split(',').map(Number),k=(D.KS[c.id]||'').split('|').map(e=>e.trim().split(' '));
- return[...c.s.map((s,i)=>({n:s[0],d:s[1],la:s[2],lo:s[3],h:h[i],k:k[0]?.[i]})),...(D.HOT[c.id]||[]).map((s,i)=>({n:s[0],d:s[1],h:s[2],la:s[3],lo:s[4],k:k[1]?.[i]}))].filter((s,i,A)=>!A.slice(0,i).some(o=>o.n===s.n))};
+ return[...c.s.map((s,i)=>({n:s[0],d:s[1],la:s[2],lo:s[3],h:h[i],k:k[0]?.[i]})),...(D.HOT[c.id]||[]).map((s,i)=>({n:s[0],d:s[1],h:s[2],la:s[3],lo:s[4],k:k[1]?.[i],x:1}))].filter((s,i,A)=>!A.slice(0,i).some(o=>o.n===s.n))};
 const foods=c=>{const f=[...c.f,...(D.FX2[c.id]||[])].map((e,i)=>({n:e[0],j:e[1],t:e[2],r:e[3]||D.FRT[c.id]?.[i]||0,b:e[4]})),seen=new Set(f.map(e=>e.j));
  return[f.slice(0,8),(D.FX3[c.id]||[]).map(e=>({n:e[0],j:e[1],t:e[2],r:e[3],b:e[4]})).filter(e=>!seen.has(e.j)).slice(0,10)]};
 const hotels=c=>{const z=L.hotels[c.id]||{h:[]};return[...z.h,...(L.gh?.[c.id]||[])].filter((h,i,A)=>!A.slice(0,i).some(o=>o[1]===h[1])).slice(0,16).map(h=>({n:h[0],j:h[1],a:h[2],r:h[3]?(z.tr?`Trip.com ${(h[3]*2).toFixed(1)}／10`:`樂天旅遊 ${h[3].toFixed(2)}／5`):''}))};
 
-const trip=(t,open)=>`<details${open?' open':''}><summary>${esc(t.n)}<span>${esc(t.t)}</span></summary>${t.m?`<p class="m">${esc(t.m)}</p>`:''}<ol class="t">${t.s.map(s=>{const p=s.split('|');
- return p[0][0]==='>'?`<li class="mv"><span>${esc((D.TK[p[0][1]]||['',''])[1])}${p[1]?'，'+esc(p[1]):''}</span></li>`:`<li><time>${esc(p[0])}</time><div><b>${esc(p[2])}</b>${p[3]?'<br>'+esc(p[3].replace(/適合 所有年齡/,'所有年齡都適合')):''}</div></li>`}).join('')}</ol></details>`;
-const food=f=>`<li><h3>${a(gm(f.j),f.n)}</h3>${f.j!==f.n?`<span class="jp" lang="ja">${esc(f.j)}</span>`:''}<p class="f">${[esc(f.t),f.r?`食べログ <b>${f.r.toFixed(2)}</b>`:'',esc(f.b)].filter(Boolean).join('，')}</p></li>`;
+const trip=(c,t,open)=>`<details${open?' open':''}><summary><b>${esc(t.n)}</b><span>${esc(t.t)}</span></summary>${t.m?`<p class="m">${esc(t.m)}</p>`:''}<ol class="t">${t.s.map(s=>{const p=s.split('|');
+ return p[0][0]==='>'?`<li class="mv">${ic((D.TK[p[0][1]]||['walk'])[0])}<span>${esc((D.TK[p[0][1]]||['',''])[1])}${p[1]?'，'+esc(p[1]):''}</span></li>`:`<li><time>${esc(p[0])}</time>${kic(p[1]==='market'?'food':p[1])}<div><b>${esc(p[2])}</b>${p[3]&&!/^\d+\.\d+,/.test(p[3])?`<p>${esc(p[3].replace(/適合 所有年齡/,'所有年齡都適合'))}</p>`:''}</div></li>`}).join('')}</ol><p><a class="btn" href="${esc(mapu('../',c,'plan',t.n))}">在大地圖上看這條路線</a></p></details>`;
+const food=c=>f=>`<li>${dish(f.t)}<div><h3>${pin(c,'eat',f)}</h3>${f.j!==f.n?`<span class="jp" lang="ja">${esc(f.j)}</span>`:''}<p class="f">${[esc(f.t),esc(f.b)].filter(Boolean).join('，')}</p></div>${f.r?`<span class="sc"><b>${f.r.toFixed(2)}</b>食べログ</span>`:''}</li>`;
 
-const map=(c,S)=>{const[x,y]=P(c.lat,c.lon),q=S.filter(s=>s.la).map(s=>P(s.la,s.lo)).filter(([u,v])=>Math.abs(u-x)<80&&Math.abs(v-y)<60),
- h=Math.min(60,Math.max(18,...q.map(([u,v])=>Math.max(Math.abs(v-y),Math.abs(u-x)*.75)*1.15))),k=300/(2*h),X=u=>((u-x)*k+400/2).toFixed(1),Y=v=>((v-y)*k+150).toFixed(1);
- const put=[[200,150,c.n.length*17]],ok=(u,v,w)=>u>w/2+6&&u<394-w/2&&v>20&&v<286&&!put.some(o=>Math.abs(o[0]-u)<(o[2]+w)/2+8&&Math.abs(o[1]-v)<30)&&put.push([u,v,w]);
- const near=C.filter(o=>o!==c).map(o=>({o,p:P(o.lat,o.lon)})).sort((a,b)=>Math.hypot(a.p[0]-x,a.p[1]-y)-Math.hypot(b.p[0]-x,b.p[1]-y)).filter(({o,p})=>ok(+X(p[0]),+Y(p[1]),o.n.length*14)).slice(0,6);
- return`<figure class="map"><svg viewBox="0 0 400 300" role="img" aria-label="${esc(c.n)}與周邊景點的相對位置"><image href="../japan.svg" x="${X(-260)}" y="${Y(0)}" width="${(1360*k).toFixed(1)}" height="${(1420*k).toFixed(1)}"/>${q.map(([u,v])=>`<circle class="s" cx="${X(u)}" cy="${Y(v)}" r="4.5"/>`).join('')}${near.map(({o,p})=>`<text class="o" x="${X(p[0])}" y="${Y(p[1])}" text-anchor="middle">${esc(o.n)}</text>`).join('')}<circle class="c" cx="200" cy="150" r="8"/><text x="200" y="134" text-anchor="middle">${esc(c.n)}</text></svg><figcaption>紅點是${esc(c.n)}，白點是這頁列出的景點。</figcaption></figure>`};
+/* 小地圖：底圖是大地圖引擎拍的地形（tools/citymap），上面疊景點圖示、名稱、比例尺 */
+const tw0=t=>t.length+6.5;
+const map=(c,S)=>{const f=FR[SLUG[c.id]];if(!f)return'';const W=480,H=360,k=H/2/f[2],at=(la,lo)=>{const[x,y]=P(la,lo);return[(x-f[0])*k+W/2,(y-f[1])*k+H/2]},[cx,cy]=at(c.lat,c.lon),B=[[cx-20,cy-34,40,40],[W-58,8,50,54],[10,H-44,150,36],[W-50-tw0(c.n)*15,H-56,50+tw0(c.n)*15,56]],hit=(x,y,w,h)=>B.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h);
+ const q=S.filter(s=>s.la).map(s=>({s,p:at(s.la,s.lo)})).filter(({p})=>p[0]>14&&p[0]<W-14&&p[1]>14&&p[1]<H-14);
+ const tw=(t,z)=>[...t].reduce((n,e)=>n+(e>'\u2e80'?z:z*.58),0),nw=tw(c.n,21),nx=Math.min(W-nw/2-8,Math.max(nw/2+8,cx));B.push([nx-nw/2,cy+4,nw,26]);
+ const big=[],dot=[];for(const e of q){const[x,y]=e.p;hit(x-12,y-12,24,24)?dot.push(e):(B.push([x-13,y-13,26,26]),big.push(e))}
+ let lab='',n=0;for(const e of big){if(n>=7)break;const[x,y]=e.p,w=tw(e.s.n,13.5);for(const[lx,ly,an]of[[x+17,y+5,'start'],[x-17,y+5,'end'],[x,y+29,'middle'],[x,y-18,'middle']]){const bx=an==='start'?lx:an==='end'?lx-w:lx-w/2;if(bx<6||bx+w>W-6||ly<16||ly>H-8||hit(bx-2,ly-14,w+4,18))continue;B.push([bx-2,ly-14,w+4,18]);lab+=`<text class="o" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}">${esc(e.s.n)}</text>`;n++;break}}
+ const u=111.32*Math.cos(c.lat*Math.PI/180)/50/k,sk=[1,2,3,5,10,20,30,50].filter(v=>v/u<=110).pop()||1,sw=sk/u;
+ return`<figure class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.n)}與周邊景點的位置圖"><image class="bg" href="../map/${SLUG[c.id]}.webp" width="${W}" height="${H}"/>${dot.map(({p})=>`<circle class="d" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5"/>`).join('')}${big.map(({s,p})=>`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="b" r="11.5" fill="${D.KD[s.k]?.[1]||'#4a6a7d'}"/><g transform="translate(-7.5 -7.5) scale(.625)"><path class="i" d="${D.G[s.k]||D.G.pin}"/></g></g>`).join('')}${lab}<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><path class="p" d="M0 3C-12-9-15-14-15-21A15 15 0 0 1 15-21C15-14 12-9 0 3Z"/><circle r="5.5" cy="-21" fill="#fff"/></g><text class="n" x="${nx.toFixed(1)}" y="${(cy+24).toFixed(1)}" text-anchor="middle">${esc(c.n)}</text><g transform="translate(${W-33} 34)"><circle class="k" r="20"/><path d="M0-14L5 2H-5Z" fill="#c8402c"/><path d="M0 14L5 2H-5Z" fill="#8a7566"/></g><g transform="translate(16 ${H-16})"><path class="k2" d="M0-5V0H${sw.toFixed(1)}V-5"/><path class="k3" d="M0-5V0H${sw.toFixed(1)}V-5"/><text class="o" x="${(sw+7).toFixed(1)}" y="2">${sk} 公里</text></g></svg><a class="ov" href="${mapu('../',c)}"><span class="btn">打開大地圖看${esc(c.n)}</span></a></figure>`};
 
 const ICON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect width='46' height='46' rx='11' fill='%23c8402c'/%3E%3Cpath d='M7 34q11-4 16-19 5 15 16 19z' fill='%23fff'/%3E%3C/svg%3E";
 const page=({title,desc,url,up,ld,body})=>`<!DOCTYPE html>
@@ -46,7 +59,7 @@ const page=({title,desc,url,up,ld,body})=>`<!DOCTYPE html>
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="日本旅遊大地圖"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${ICON}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&amp;family=Noto+Serif+TC:wght@900&amp;display=swap"><link rel="stylesheet" href="${up}city.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld}).replace(/</g,'\\u003c')}</script></head><body>
-<div class="bar"><div class="in"><a class="br" href="${up}../"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="11" fill="#c8402c"/><path d="M7 34q11-4 16-19 5 15 16 19z" fill="#fff"/></svg>日本旅遊大地圖</a><a href="${up}">全部城市</a></div></div>
+<div class="bar"><div class="in"><a class="br" href="${up}../"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="11" fill="#c8402c"/><path d="M7 34q11-4 16-19 5 15 16 19z" fill="#fff"/></svg>日本旅遊大地圖</a><nav aria-label="主要連結"><a href="${up}">全部城市</a><a class="btn" href="${up}../">打開大地圖</a></nav></div></div>
 ${body}
 <footer><div class="in"><p>資料整理日期 ${esc(L.updated)}。營業時間、票價與班次會變動，出發前請以官方公告為準。</p><p><a href="${up}../">日本旅遊大地圖</a>是免費的日本自由行地圖，收錄 ${C.length} 個城市的景點、親子、美食、飯店與交通。</p></div></footer></body></html>
 `;
@@ -58,33 +71,35 @@ const city=c=>{const S=spots(c),K=kids(c),[F1,F2]=foods(c),H=hotels(c),T=D.TRIP.
  const title=`${n}親子景點、美食、住宿與行程推薦｜日本旅遊大地圖`;
  const desc=`${n}自由行整理：親子景點有${join(K.map(k=>k.n),2)}，必去景點有${join(S.map(s=>s.n),3)}，在地美食有${join(c.dish.split('、'),3)}，再加上一日行程、住宿與機場交通。`;
  const sk=D.SAKURA[c.id],mo=D.MOMIJI[c.id],ski=D.SKI[c.id],fe=(D.FEST[c.id]||[]).filter(f=>f[2]>=today);
- const season=[sk&&`<li><h3>櫻花</h3><p>${/^\d/.test(sk[0])?`2027 年預測 ${esc(sk[0])} 開花${sk[1]?`、${esc(sk[1])} 滿開`:''}`:esc(sk[0])}${sk[2]?`。賞櫻地點：${esc(sk[2])}`:''}</p></li>`,
-  mo&&`<li><h3>楓葉</h3><p>${/^\d/.test(mo[0])?`2026 年預測 ${esc(mo[0])} 前後最紅，可當下一季參考`:esc(mo[0])}${mo[1]?`。賞楓地點：${esc(mo[1])}`:''}</p></li>`,
-  ski&&`<li><h3>滑雪</h3><p>${ski.map(s=>esc(s[0])+(s[2]?`（${esc(s[2])}）`:'')).join('、')}</p></li>`,
-  ...fe.map(f=>`<li><h3>${esc(f[0])}</h3><p>${f[1].slice(0,4)} 年 ${md(f[1])}${f[2]!==f[1]?` 到 ${md(f[2])}`:''}${f[3]?`，${esc(f[3])}`:''}</p></li>`)].filter(Boolean);
- const ax=(D.AX[c.id]||[]).map(e=>{const[,w,to,y,m,fq,nt]=e.split('|');return`<li><h3>${esc(w)}</h3><p>${[to?`到${/^[A-Za-z]/.test(to)?' ':''}${esc(to)}`:'',+m?`約 ${m} 分鐘`:'',+y?`¥${(+y).toLocaleString('en')}`:''].filter(Boolean).join('，')}</p>${[fq,nolink(nt)].filter(Boolean).map(s=>`<p class="f">${esc(s)}</p>`).join('')}</li>`});
+ const tile=(k,t,d)=>`<li>${kic(k)}<div><h3>${esc(t)}</h3><p>${d}</p></div></li>`;
+ const season=[sk&&tile('flower','櫻花',`${/^\d/.test(sk[0])?`2027 年預測 ${esc(sk[0])} 開花${sk[1]?`、${esc(sk[1])} 滿開`:''}`:esc(sk[0])}${sk[2]?`。賞櫻地點：${esc(sk[2])}`:''}`),
+  mo&&tile('forest','楓葉',`${/^\d/.test(mo[0])?`2026 年預測 ${esc(mo[0])} 前後最紅，可當下一季參考`:esc(mo[0])}${mo[1]?`。賞楓地點：${esc(mo[1])}`:''}`),
+  ski&&tile('snow','滑雪',ski.map(s=>esc(s[0])+(s[2]?`（${esc(s[2])}）`:'')).join('、')),
+  ...fe.map(f=>tile('fest',f[0],`${f[1].slice(0,4)} 年 ${md(f[1])}${f[2]!==f[1]?` 到 ${md(f[2])}`:''}${f[3]?`，${esc(f[3])}`:''}`))].filter(Boolean);
+ const ax=(D.AX[c.id]||[]).map(e=>{const[k,w,to,y,m,fq,nt]=e.split('|');return`<li><span class="kic">${ic({T:'train',B:'bus',S:'ship',C:'car',W:'walk',F:'fly',R:'rope'}[k]||'traf')}</span><div><h3>${esc(w)}</h3><p>${[to?`到${/^[A-Za-z]/.test(to)?' ':''}${esc(to)}`:'',+y?`¥${(+y).toLocaleString('en')}`:''].filter(Boolean).join('，')}</p>${[fq,nolink(nt)].filter(Boolean).map(s=>`<p class="f">${esc(s)}</p>`).join('')}</div>${+m?`<span class="sc"><b>${m}</b>分鐘</span>`:''}</li>`});
  const ps=D.PASS.map(e=>e.split('|')).filter(e=>(e[4]||'').split(',').includes(c.id)).slice(0,4);
- const sec=[['kids',`${n}親子景點`,K.length&&`<p class="m">標明室內或室外和適合年齡，下雨天也找得到備案。</p><ul class="g">${K.map(k=>`<li><h3>${a(gm(k.j),k.n)}</h3>${k.j!==k.n?`<span class="jp" lang="ja">${esc(k.j)}</span>`:''}<p>${esc(k.d)}</p><p class="f">${[k.io,k.age].filter(Boolean).map(esc).join('，')}</p></li>`).join('')}</ul>${KT.length?`<h3>${esc(n)}親子行程</h3>${KT.map((t,i)=>trip(t,!i)).join('')}`:''}`,'親子'],
- ['spots',`${n}必去景點`,S.length&&`<ul class="g">${S.map(s=>{const d=s.la?km([c.lat,c.lon],[s.la,s.lo]):0;return`<li><h3>${a(gm(s.n.split('・')[0]+' '+n.split('・')[0]),s.n)}</h3><p>${esc(s.d)}</p><p class="f">${[esc(D.KD[s.k]?.[0]||''),s.h?(s.h>=6?'建議排一整天':s.h<1?`建議停留 ${Math.round(s.h*12)*5} 分鐘`:`建議停留 ${s.h} 小時`):'',d>=3?`離市中心直線約 ${Math.round(d)} 公里`:''].filter(Boolean).join('，')}</p></li>`}).join('')}</ul>`,'景點'],
- ['trips',`${n}一日行程`,GT.length&&`<p class="m">時間標「估」的是依距離估算，出發前請再查時刻。</p>${GT.map((t,i)=>trip(t,!i)).join('')}`,'行程'],
- ['food',`${n}美食推薦`,(F1.length+F2.length)&&`<p>來${esc(n)}可以吃${esc(c.dish)}。${D.KF[c.id]&&D.KF[c.id]!==c.dish?`帶小孩可以點${esc(D.KF[c.id])}。`:''}</p>${F1.length?`<ul class="g">${F1.map(food).join('')}</ul>`:''}${F2.length?`${F1.length?'<h3>食べログ評分高的店</h3>':''}<ul class="g">${F2.map(food).join('')}</ul>`:''}<p class="m">${c.fs?`來源：${esc(c.fs)}。`:'來源：食べログ排行。'}評分會變動，去之前先確認營業日。</p>`,'美食'],
- ['stay',`${n}住宿推薦`,H.length&&`<ul class="g">${H.map(h=>`<li><h3>${a(gm(h.j),h.n)}</h3>${h.j!==h.n?`<span class="jp" lang="ja">${esc(h.j)}</span>`:''}<p class="f">${[esc(h.a),h.r].filter(Boolean).join('，')}</p></li>`).join('')}</ul><p class="m">房價每天不同，到<a href="../../#${c.id}">大地圖</a>選「飯店」，可以看大約價位，再查入住當天的價格。</p>`,'住宿'],
- ['access',`怎麼去${n}`,`${from.length?`<p>${c.via?'部分日期有直飛':'台灣有直飛航班'}：${esc(from.join('；'))}。${D.DUR[c.id]?`從桃園飛約 ${Math.floor(D.DUR[c.id]/60)} 小時${D.DUR[c.id]%60?` ${D.DUR[c.id]%60} 分`:''}。`:''}</p>`:''}${c.via?`<p>${esc(c.via)}</p>`:''}${ax.length?`<ul class="g">${ax.join('')}</ul>`:''}${ps.length?`<h3>可以用的周遊券</h3><ul class="g">${ps.map(p=>`<li><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p class="f">${esc(nolink(p[2]).replace(/日 (\d{4,6})/g,(_,v)=>`日 ¥${(+v).toLocaleString('en')}`))}</p></li>`).join('')}</ul>`:''}`,'交通'],
- ['season',`${n}什麼時候去`,season.length&&`<ul class="g">${season.join('')}</ul>`,'季節']].filter(s=>s[2]);
+ const sec=[['kids','kid',`${n}親子景點`,K.length&&`<ul class="g cards">${K.map(k=>`<li>${kic(k.k)}<div><h3>${pin(c,'kid',k)}</h3>${k.j!==k.n?`<span class="jp" lang="ja">${esc(k.j)}</span>`:''}<p>${esc(k.d)}</p><p class="tags">${[k.io,k.age].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</p></div></li>`).join('')}</ul>${KT.length?`<h3 class="h">${esc(n)}親子行程</h3>${KT.map((t,i)=>trip(c,t,!i)).join('')}`:''}`,'親子','標明室內外和適合年齡，點名稱可在大地圖上看位置。'],
+ ['spots','see',`${n}必去景點`,S.length&&`<ol class="g spots">${S.map(s=>{const d=s.la?km([c.lat,c.lon],[s.la,s.lo]):0;return`<li>${kic(s.k)}<div><h3>${pin(c,'see',s,s.x?s.la:0,s.lo)}</h3><p>${esc(s.d)}</p><p class="f">${[esc(D.KD[s.k]?.[0]||''),s.h?(s.h>=6?'建議排一整天':s.h<1?`建議停留 ${Math.round(s.h*12)*5} 分鐘`:`建議停留 ${s.h} 小時`):'',d>=3?`離市中心直線約 ${Math.round(d)} 公里`:''].filter(Boolean).join('，')}</p></div></li>`}).join('')}</ol>`,'景點',`${S.length} 個景點，附建議停留時間和離市中心的距離。`],
+ ['trips','plan',`${n}一日行程`,GT.length&&GT.map((t,i)=>trip(c,t,!i)).join(''),'行程','時間標「估」的是依距離估算，出發前請再查時刻。'],
+ ['food','eat',`${n}美食推薦`,(F1.length+F2.length)&&`<p class="lead">來${esc(n)}可以吃${esc(c.dish)}。${D.KF[c.id]&&D.KF[c.id]!==c.dish?`帶小孩可以點${esc(D.KF[c.id])}。`:''}</p>${F1.length?`<ul class="g rows">${F1.map(food(c)).join('')}</ul>`:''}${F2.length?`${F1.length?'<h3 class="h">食べログ評分高的店</h3>':''}<ul class="g rows">${F2.map(food(c)).join('')}</ul>`:''}`,'美食',`${c.fs?`來源：${esc(c.fs)}。`:'來源：食べログ排行。'}評分會變動，去之前先確認營業日。`],
+ ['stay','bed',`${n}住宿推薦`,H.length&&`<ul class="g rows">${H.map(h=>`<li><span class="kic">${ic('bed')}</span><div><h3>${pin(c,'bed',h)}</h3>${h.j!==h.n?`<span class="jp" lang="ja">${esc(h.j)}</span>`:''}${h.a?`<p class="f">${esc(h.a)}</p>`:''}</div>${h.r?`<span class="sc"><b>${h.r.split(' ')[1].split('／')[0]}</b>${h.r.split(' ')[0]}</span>`:''}</li>`).join('')}</ul>`,'住宿',`房價每天不同，到<a href="${mapu('../',c,'bed')}">大地圖的飯店頁</a>可以看大約價位，再查入住當天的價格。`],
+ ['access','traf',`怎麼去${n}`,`${from.length?`<p class="lead">${c.via?'部分日期有直飛':'台灣有直飛航班'}：${esc(from.join('；'))}。${D.DUR[c.id]?`從桃園飛約 ${Math.floor(D.DUR[c.id]/60)} 小時${D.DUR[c.id]%60?` ${D.DUR[c.id]%60} 分`:''}。`:''}</p>`:''}${c.via?`<p class="lead">${esc(c.via)}</p>`:''}${ax.length?`<ul class="g rows">${ax.join('')}</ul>`:''}${ps.length?`<h3 class="h">可以用的周遊券</h3><ul class="g rows">${ps.map(p=>`<li><span class="kic">${ic('tk')}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p class="f">${esc(nolink(p[2]).replace(/日 (\d{4,6})/g,(_,v)=>`日 ¥${(+v).toLocaleString('en')}`))}</p></div></li>`).join('')}</ul>`:''}`,'交通',''],
+ ['season','flower',`${n}什麼時候去`,season.length&&`<ul class="g cards">${season.join('')}</ul>`,'季節','']].filter(s=>s[3]);
  const intro=`這頁整理${n}的 ${K.length} 個親子景點、${S.length} 個必去景點、${T.length} 條一日行程，還有在地餐廳和住宿。${c.via||(from.length?'從台灣可以直飛。':'')}`;
  const body=`<main><div class="in"><nav class="crumb" aria-label="目前位置"><a href="../../">首頁</a> › <a href="../">全部城市</a> › ${esc(n)}</nav>
-<div class="top"><div><h1>${esc(n)}親子景點、美食與行程</h1><p>${esc(intro)}</p><p>在地名物：${esc(c.dish)}。</p><a class="cta" href="../../#${c.id}">在大地圖上看${esc(n)}</a></div>${map(c,S)}</div></div>
-<nav class="toc" aria-label="本頁內容"><div class="in">${sec.map(s=>`<a href="#${s[0]}">${s[3]}</a>`).join('')}</div></nav><div class="in">
-${sec.map(s=>`<section id="${s[0]}"><h2>${esc(s[1])}</h2>${s[2]}</section>`).join('\n')}
-<section><h2>${esc(n)}附近還可以去</h2><p class="m">括號是直線距離。</p><div class="rg">${nr.map(([d,o])=>`<a href="../${SLUG[o.id]}/">${esc(o.n)}（${Math.round(d)} 公里）</a>`).join('')}</div></section></div></main>`;
+<div class="top"><div><h1>${esc(n)}親子景點、美食與行程</h1><p>${esc(intro)}</p><p class="dishes">${[...new Set(c.dish.split('、'))].map(d=>`<span>${esc(d)}</span>`).join('')}</p><a class="btn big" href="${mapu('../',c)}">${ic('pin')}在大地圖上看${esc(n)}</a></div>${map(c,S)}</div></div>
+<nav class="toc" aria-label="本頁內容"><div class="in">${sec.map(s=>`<a class="s-${s[0]}" href="#${s[0]}"><span class="si">${ic(s[1])}</span>${s[4]}</a>`).join('')}</div></nav>
+${sec.map(s=>`<section id="${s[0]}" class="sec s-${s[0]}"><div class="in">${head(s[1],s[2],s[5])}${s[3]}</div></section>`).join('\n')}
+<div class="in"><section><h2>${esc(n)}附近還可以去</h2><p class="m">括號是直線距離。</p><div class="rg">${nr.map(([d,o])=>`<a href="../${SLUG[o.id]}/">${esc(o.n)}（${Math.round(d)} 公里）</a>`).join('')}</div></section></div></main>`;
  return page({title,desc,url,up:'../',body,ld:[crumb([['日本旅遊大地圖',BASE+'/'],['全部城市',BASE+'/city/'],[n,url]]),{'@type':'TouristDestination',name:n,url,description:desc,geo:{'@type':'GeoCoordinates',latitude:c.lat,longitude:c.lon},includesAttraction:S.slice(0,10).map(s=>({'@type':'TouristAttraction',name:s.n,description:s.d}))}]})};
 
 const out=path.join(OUT,'city');fs.mkdirSync(out,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'city.css'),path.join(out,'city.css'));
-fs.writeFileSync(path.join(out,'japan.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 0 1360 1420" width="1360" height="1420"><path fill="#9cc563" stroke="#fffaf0" stroke-width=".35" d="${D.PREF.map(p=>p[2]).join('')}"/></svg>`);
+fs.cpSync(path.join(__dirname,'citymap'),path.join(out,'map'),{recursive:true,filter:f=>!f.endsWith('.json')});
+const nomap=C.filter(c=>!FR[SLUG[c.id]]||!fs.existsSync(path.join(out,'map',SLUG[c.id]+'.webp')));if(nomap.length)throw Error('缺小地圖底圖，請跑 tools/citymap.cjs：'+nomap.map(c=>SLUG[c.id]));
 for(const c of C){const d=path.join(out,SLUG[c.id]);fs.mkdirSync(d,{recursive:true});const h=city(c);if(/undefined|NaN|\[object/.test(h))throw Error(c.n+' 的頁面有缺資料');fs.writeFileSync(path.join(d,'index.html'),h)}
 const t=`日本 ${C.length} 個城市旅遊指南：親子景點、美食、住宿與行程｜日本旅遊大地圖`,ds=`從北海道到沖繩，${C.length} 個日本城市各有一頁：親子景點、必去景點、一日行程、在地美食、住宿與交通，全繁體中文。`;
-fs.writeFileSync(path.join(out,'index.html'),page({title:t,desc:ds,url:BASE+'/city/',up:'./',ld:[crumb([['日本旅遊大地圖',BASE+'/'],['全部城市',BASE+'/city/']])],body:`<main class="in"><nav class="crumb" aria-label="目前位置"><a href="../">首頁</a> › 全部城市</nav><h1>日本 ${C.length} 個城市旅遊指南</h1><p>${esc(ds)}</p>${REG.map(r=>`<section><h2>${RN[r]||r}</h2><div class="rg">${C.filter(c=>c.r===r).map(c=>`<a href="${SLUG[c.id]}/">${esc(c.n)}</a>`).join('')}</div></section>`).join('')}</main>`}));
+fs.writeFileSync(path.join(out,'index.html'),page({title:t,desc:ds,url:BASE+'/city/',up:'./',ld:[crumb([['日本旅遊大地圖',BASE+'/'],['全部城市',BASE+'/city/']])],body:`<main><div class="hero"><img src="map/japan.webp" width="1600" height="760" alt="大地圖的日本全圖"><div class="in"><nav class="crumb" aria-label="目前位置"><a href="../">首頁</a> › 全部城市</nav><h1>日本 ${C.length} 個城市旅遊指南</h1><p>${esc(ds)}</p><a class="btn big" href="../">${ic('pin')}打開日本旅遊大地圖</a><p class="sm">可縮放的立體地圖，景點、美食、飯店、機票和交通都在上面。</p></div></div><div class="in">${REG.map(r=>`<section><h2>${RN[r]||r}<small>${C.filter(c=>c.r===r).length} 個城市</small></h2><div class="rg">${C.filter(c=>c.r===r).map(c=>`<a href="${SLUG[c.id]}/">${esc(c.n)}</a>`).join('')}</div></section>`).join('')}</div></main>`}));
 const sm=path.join(OUT,'sitemap.xml'),x=fs.readFileSync(sm,'utf8');
 fs.writeFileSync(sm,x.replace('</urlset>',['city/',...C.map(c=>`city/${SLUG[c.id]}/`)].map(u=>`  <url><loc>${BASE}/${u}</loc></url>\n`).join('')+'</urlset>'));
 console.log(`城市頁 ${C.length} 頁`);
