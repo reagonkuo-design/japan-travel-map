@@ -42,7 +42,7 @@ ${sec.map(s=>`<section id="${s[0]}" class="sec s-${s[0]}"><div class="in">${head
   if(/undefined|NaN|\[object/.test(html))throw Error(t.s+' 主題頁有缺資料');
   const d=path.join(out,t.s);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'index.html'),html)}
  const ds=`從北海道到沖繩的 ${TH.length} 個日本親子主題：下雨天去哪、幼兒景點、動物園、恐龍、玩雪、幾天幾夜怎麼排，附票價、休館日與適合年齡。`;
- fs.writeFileSync(path.join(out,'index.html'),page({title:`日本親子旅遊主題 ${TH.length} 選：全日本景點、雨天備案、行程｜日本旅遊大地圖`,desc:ds,url:BASE+'/kids/',up:'../city/',css:'theme.css',ld:[crumb([['日本旅遊大地圖',BASE+'/'],['親子主題',BASE+'/kids/']])],body:require('./theme.index.cjs')({TH,PREF:D.PREF,esc})}));
+ fs.writeFileSync(path.join(out,'index.html'),page({title:`日本親子旅遊主題 ${TH.length} 選：全日本景點、雨天備案、行程｜日本旅遊大地圖`,desc:ds,url:BASE+'/kids/',up:'../city/',css:'theme.css',ld:[crumb([['日本旅遊大地圖',BASE+'/'],['親子主題',BASE+'/kids/']])],body:require('./theme.index.cjs')({TH,PREF:D.PREF,esc,pl,city:id=>by(id).n})}));
  const sm=path.join(OUT,'sitemap.xml');
  fs.writeFileSync(sm,fs.readFileSync(sm,'utf8').replace('</urlset>',['kids/',...TH.map(t=>`kids/${t.s}/`)].map(u=>`  <url><loc>${BASE}/${u}</loc></url>\n`).join('')+'</urlset>'));
  console.log(`親子主題頁 ${TH.length} 頁`)}
