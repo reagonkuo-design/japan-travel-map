@@ -56,6 +56,9 @@ jobs:
           ! grep -l __SITE_URL__ _site/index.html _site/robots.txt _site/sitemap.xml
           # 由現有資料產生 city/ 各城市頁，並加進網站地圖
           node tools/city.cjs "$URL" _site
+      # 要放在所有產生網頁的步驟之後，新的頁面才會一起計數
+      - name: 每一頁都加上瀏覽統計（Cloudflare Web Analytics）
+        run: bash tools/analytics.sh _site
       - uses: actions/upload-pages-artifact@v3
       - id: d
         uses: actions/deploy-pages@v4
