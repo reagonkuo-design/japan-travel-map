@@ -54,6 +54,8 @@ jobs:
           test -n "$URL"
           sed -i "s#__SITE_URL__#$URL#g" _site/index.html _site/robots.txt _site/sitemap.xml
           ! grep -l __SITE_URL__ _site/index.html _site/robots.txt _site/sitemap.xml
+          # 由現有資料產生 city/ 各城市頁，並加進網站地圖
+          node tools/city.cjs "$URL" _site
       - uses: actions/upload-pages-artifact@v3
       - id: d
         uses: actions/deploy-pages@v4
