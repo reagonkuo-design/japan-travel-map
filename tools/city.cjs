@@ -6,7 +6,7 @@ const TM=require('./theme.cjs');
 const ROOT=path.join(__dirname,'..'),BASE=(process.argv[2]||'').replace(/\/+$/,''),OUT=process.argv[3];
 if(!/^https:\/\//.test(BASE)||!OUT)throw Error('用法：node tools/city.cjs https://網址 輸出資料夾');
 const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
-const src=['map','data','more','art','guide','trip','cam','food','kid2','metro','city2','kid3','ktrip','slug'].map(f=>rd(f+'.js')).join('\n;');
+const src=['map','data','more','art','guide','trip','cam','food','kid2','metro','city2','kid3','ktrip','trip4','slug'].map(f=>rd(f+'.js')).join('\n;');
 const box={window:{},document:{}};
 const D=vm.runInNewContext(src+'\n;({PREF,C,DUR,HR,HOT,DISH,DCAT,G,SAKURA,MOMIJI,SKI,FEST,FX2,FX3,FRT,KS,KD,TRIP,TK,AX,PASS,KID,KID2,KF})',box),SLUG=box.window.SLUG,L=JSON.parse(rd('live.json'));
 const C=D.C,by=id=>C.find(c=>c.id===id);
@@ -60,7 +60,7 @@ const page=({title,desc,url,up,ld,body,css})=>`<!DOCTYPE html>
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="日本旅遊大地圖"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${ICON}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&amp;family=Noto+Serif+TC:wght@900&amp;display=swap"><link rel="stylesheet" href="${up}city.css">${css?`<link rel="stylesheet" href="${css}">`:''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld}).replace(/</g,'\\u003c')}</script></head><body>
-<div class="bar"><div class="in"><a class="br" href="${up}../"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="11" fill="#c8402c"/><path d="M7 34q11-4 16-19 5 15 16 19z" fill="#fff"/></svg>日本旅遊大地圖</a><nav aria-label="主要連結"><a href="${up}../kids/">親子主題</a><a href="${up}">全部城市</a><a class="btn" href="${up}../">打開大地圖</a></nav></div></div>
+<div class="bar"><div class="in"><a class="br" href="${up}../"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="11" fill="#c8402c"/><path d="M7 34q11-4 16-19 5 15 16 19z" fill="#fff"/></svg>日本旅遊大地圖</a><nav aria-label="主要連結"><a href="${up}../kids/">親子主題</a><a href="${up}">全部城市</a><a class="btn" href="${up}../">打開大地圖</a><button type="button" class="mbx" data-mb="1">會員登入</button></nav></div></div>
 ${body}
 <footer><div class="in"><p>資料整理日期 ${esc(L.updated)}。營業時間、票價與班次會變動，出發前請以官方公告為準。</p><p><a href="${up}../">日本旅遊大地圖</a>是免費的日本自由行地圖，收錄 ${C.length} 個城市的景點、親子、美食、飯店與交通。</p></div></footer></body></html>
 `;
@@ -106,5 +106,5 @@ fs.writeFileSync(sm,x.replace('</urlset>',['city/',...C.map(c=>`city/${SLUG[c.id
 TM.build({OUT,BASE,C,SLUG,L,FR,D,esc,a,km,P,page,crumb,mapu,ic,head,kids,spots});
 /* 連到大地圖的連結共用同一個分頁（視窗名稱 jpmap）：第一次開新分頁，之後更新同一頁 */
 const TABJS=`<script>window.name='jpguide';document.addEventListener('click',e=>{const a=e.target.closest('a[target=jpmap]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const w=open(a.href,'jpmap');w?w.focus():location.href=a.href})</script>`;
-for(const k of ['city','kids'])for(const f of fs.readdirSync(path.join(OUT,k),{recursive:true}).filter(f=>/(^|[\\/])index\.html$/.test(f))){const q=path.join(OUT,k,f),dir=path.dirname(q),h=fs.readFileSync(q,'utf8');fs.writeFileSync(q,h.replace(/href="([a-z.\/]*\/)(#[^"]*)?"/g,(m,u,x)=>path.resolve(dir,u)===path.resolve(OUT)&&!u.startsWith('/')?`href="${u}${x||'#'}" target="jpmap"`:m).replace('</body>',TABJS+'</body>'))}
+for(const k of ['city','kids'])for(const f of fs.readdirSync(path.join(OUT,k),{recursive:true}).filter(f=>/(^|[\\/])index\.html$/.test(f))){const q=path.join(OUT,k,f),dir=path.dirname(q),h=fs.readFileSync(q,'utf8');fs.writeFileSync(q,h.replace(/href="([a-z.\/]*\/)(#[^"]*)?"/g,(m,u,x)=>path.resolve(dir,u)===path.resolve(OUT)&&!u.startsWith('/')?`href="${u}${x||'#'}" target="jpmap"`:m).replace('</body>',TABJS+`<script src="${path.relative(dir,OUT)}/member.config.js"></script><script src="${path.relative(dir,OUT)}/member.js"></script></body>`))}
 console.log(`城市頁 ${C.length} 頁`);
