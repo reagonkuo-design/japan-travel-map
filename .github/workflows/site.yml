@@ -41,11 +41,19 @@ jobs:
       - name: 天氣抓不到時，排程停在這裡，保留線上版本
         if: steps.wx.outcome == 'failure' && github.event_name == 'schedule'
         run: exit 1
+      - id: pages
+        uses: actions/configure-pages@v5
       - name: 整理網站檔案
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir _site
-          cp -r *.html *.js *.json *.png *.webp logo t _site/
-      - uses: actions/configure-pages@v5
+          cp -r *.html *.js *.json *.png *.webp robots.txt sitemap.xml logo t _site/
+          # 網址自動跟著 GitHub Pages 設定走，換正式網址時不用改檔案
+          URL="$(printf %s "$BASE" | sed 's#^http:#https:#; s#/*$##')"
+          test -n "$URL"
+          sed -i "s#__SITE_URL__#$URL#g" _site/index.html _site/robots.txt _site/sitemap.xml
+          ! grep -l __SITE_URL__ _site/index.html _site/robots.txt _site/sitemap.xml
       - uses: actions/upload-pages-artifact@v3
       - id: d
         uses: actions/deploy-pages@v4
