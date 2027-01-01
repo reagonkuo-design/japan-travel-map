@@ -78,7 +78,10 @@ atoa:{n:'átoa 水族館',j:'átoa 神戸',m:'ukb',io:'室內',age:'2 歲以上'
 suma:{n:'神戶須磨海洋世界',j:'神戸須磨シーワールド',m:'ukb',io:'室內外都有',age:'0 歲以上',f:'12 到 3 月：大人 ¥2,900，4 歲到國中 ¥1,700；4 月起大人 ¥3,100 以上',fee:[2900,1700,1],h:'常見是 10:00–18:00，閉館前 1 小時停止入館',off:'看官網日曆',of:'看官網',st:'JR 須磨海濱公園站走得到',u:'https://www.kobesuma-seaworld.jp/',la:34.6438,lo:135.1277},
 ans:{n:'仙台麵包超人兒童博物館',j:'仙台アンパンマンこどもミュージアム＆モール',m:'sdj',io:'室內',age:'1–5 歲',f:'1 歲以上 ¥2,000–¥2,200，依日期不同',fee:[2000,2000,1],h:'看官網日曆',off:'看官網日曆',of:'看官網',st:'仙台站東口走路 9 分鐘',u:'https://www.sendai-anpanman.jp/guide/',la:38.2606,lo:140.8887},
 trm:{n:'鐵道博物館（大宮）',j:'鉄道博物館 大宮',m:'stm',io:'室內多',age:'2 歲以上',f:'預售：大人 ¥1,500，小學到高中 ¥500，3 歲以上 ¥200',fee:[1500,200],h:'10:00–17:00，最後入館 16:30',off:'週二、年末年初',of:'週二',st:'大宮站搭 New Shuttle 一站，鐵道博物館站走路 1 分鐘',u:'https://www.railway-museum.jp/',la:35.921,lo:139.6182},
-krh:{n:'九州鐵道記念館',j:'九州鉄道記念館',m:'kkj',io:'室內外都有',age:'2 歲以上',f:'看官網',h:'看官網',off:'不定期，2027/1/13 休館',of:'不定期',st:'JR 門司港站走得到',u:'https://www.k-rhm.jp/',la:33.9431,lo:130.9619},
+krh:{n:'九州鐵道記念館',j:'九州鉄道記念館',m:'kkj',io:'室內外都有',age:'2 歲以上',f:'大人 ¥300，4 歲到國中 ¥150；迷你火車一台 ¥300（最多 3 人）',fee:[300,150],h:'9:00–17:00（最後入館 16:30）',sub:1,off:'不定期，2027/1/13 休館',of:'不定期',st:'JR 門司港站走得到',u:'https://www.k-rhm.jp/',la:33.9431,lo:130.9619},
 };
 for(const k in PL)PL[k].ck=PL[k].ck||K;
-module.exports={PL,TH:require('./theme.pages.cjs')};
+/* 第二批以後的景點在 theme.data2.cjs，主題依地區分檔；r 地區、k 情境標籤給總覽頁分類 */
+const OLD={'sapporo-rainy-day':['北海道','雨天','幼兒'],'sapporo-winter-snow':['北海道','玩雪'],'tokyo-indoor-playground':['關東','雨天','幼兒'],'tokyo-rainy-day':['關東','雨天','恐龍'],'tokyo-toddler':['關東','幼兒','省錢'],'tokyo-free-for-kids':['關東','省錢','動物'],'tokyo-5-days':['關東','行程','角色'],'osaka-rainy-day':['近畿','雨天'],'osaka-3-days':['近畿','行程','角色'],'kyoto-with-kids':['近畿','火車'],'nagoya-with-kids':['中部','火車','動物'],'yokohama-rainy-day':['關東','雨天','角色'],'fukuoka-3-days':['九州','行程','角色'],'okinawa-rainy-day':['沖繩・離島','雨天','動物'],'okinawa-4-days':['沖繩・離島','行程','動物'],'kobe-with-kids':['近畿','動物','角色'],'japan-anpanman-museums':['全日本','角色','幼兒'],'japan-railway-museums':['全日本','火車','雨天'],'japan-aquariums':['全日本','動物','雨天']};
+const first=require('./theme.pages.cjs').map(t=>({...t,r:OLD[t.s][0],k:OLD[t.s].slice(1)}));
+module.exports={PL:{...PL,...Object.fromEntries(Object.entries(require('./theme.data2.cjs')).map(([k,p])=>[k,{ck:K,...p}]))},TH:[...first,...require('./theme.pages2.cjs'),...require('./theme.pages3.cjs'),...require('./theme.pages4.cjs')]};
