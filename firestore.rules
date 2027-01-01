@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /members/{uid}/trips/{trip} {
+      function me() { return request.auth != null && request.auth.uid == uid; }
+      allow read, delete: if me();
+      allow create, update: if me()
+        && trip.size() < 40
+        && request.resource.data.keys().hasOnly(['u', 'j', 'x'])
+        && request.resource.data.u is number
+        && request.resource.data.x is bool
+        && request.resource.data.j is string
+        && request.resource.data.j.size() < 200000;
+    }
+  }
+}

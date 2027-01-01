@@ -104,4 +104,7 @@ fs.writeFileSync(path.join(out,'index.html'),page({title:t,desc:ds,url:BASE+'/ci
 const sm=path.join(OUT,'sitemap.xml'),x=fs.readFileSync(sm,'utf8');
 fs.writeFileSync(sm,x.replace('</urlset>',['city/',...C.map(c=>`city/${SLUG[c.id]}/`)].map(u=>`  <url><loc>${BASE}/${u}</loc></url>\n`).join('')+'</urlset>'));
 TM.build({OUT,BASE,C,SLUG,L,FR,D,esc,a,km,P,page,crumb,mapu,ic,head,kids,spots});
+/* 連到大地圖的連結共用同一個分頁（視窗名稱 jpmap）：第一次開新分頁，之後更新同一頁 */
+const TABJS=`<script>window.name='jpguide';document.addEventListener('click',e=>{const a=e.target.closest('a[target=jpmap]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const w=open(a.href,'jpmap');w?w.focus():location.href=a.href})</script>`;
+for(const k of ['city','kids'])for(const f of fs.readdirSync(path.join(OUT,k),{recursive:true}).filter(f=>/(^|[\\/])index\.html$/.test(f))){const q=path.join(OUT,k,f),dir=path.dirname(q),h=fs.readFileSync(q,'utf8');fs.writeFileSync(q,h.replace(/href="([a-z.\/]*\/)(#[^"]*)?"/g,(m,u,x)=>path.resolve(dir,u)===path.resolve(OUT)&&!u.startsWith('/')?`href="${u}${x||'#'}" target="jpmap"`:m).replace('</body>',TABJS+'</body>'))}
 console.log(`城市頁 ${C.length} 頁`);
