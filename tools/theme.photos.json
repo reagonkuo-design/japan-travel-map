@@ -17,6 +17,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:HamamatsuAirPark9535.jpg"
 },
+"akap": {
+"by": "663highland",
+"lic": "CC BY 2.5",
+"lu": "https://creativecommons.org/licenses/by/2.5/",
+"pg": "https://commons.wikimedia.org/wiki/File:AKNGP02s3200.jpg"
+},
 "akih": {
 "by": "そらみみ (Soramimi)",
 "lic": "CC BY-SA 4.0",
@@ -90,11 +96,24 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:AOAO_SAPPORO_Penguin.jpg"
 },
+"aoi": {
+"by": "MaedaAkihiko",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Biei_Blue-pond.jpg"
+},
 "aosh": {
 "by": "z tanuki",
 "lic": "CC BY 3.0",
 "lu": "https://creativecommons.org/licenses/by/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Ao-Shima_Shrine%2C_%E9%9D%92%E5%B3%B6%E7%A5%9E%E7%A4%BE.jpg"
+},
+"aqua": {
+"alt": "館內的海底隧道",
+"by": "カルカロドントサウルスもぐら",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Aqua_park_shinagawa_Wonder_Tube.jpg"
 },
 "aqus": {
 "by": "Totti",
@@ -156,6 +175,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:%C3%81toa_ELEMENTS.jpg"
 },
+"bando": {
+"by": "Mugu-shisai",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Kobe_Science_Museum.jpg"
+},
 "banei": {
 "by": "tan90deg",
 "lic": "CC BY-SA 3.0",
@@ -173,6 +198,12 @@
 "lic": "公有領域",
 "lu": "",
 "pg": "https://commons.wikimedia.org/wiki/File:Benikko-Hiroba.JPG"
+},
+"bigb": {
+"by": "Kazukiokumura",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Big-Bang-of-Osaka-Pref002.JPG"
 },
 "bika": {
 "by": "663highland",
@@ -264,11 +295,23 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Cuddly_dominion1.jpg"
 },
+"cyc": {
+"by": "アラツク",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Kansai_cycle_sports_center.JPG"
+},
 "deer": {
 "by": "Christophe95",
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Deer_in_Nara_Park.jpg"
+},
+"denp": {
+"by": "コヲダ",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Denpark_main_gate.jpg"
 },
 "dogo": {
 "by": "Arnaud Malon",
@@ -319,6 +362,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Matsushima_Aquarium2.JPG"
 },
+"engl": {
+"by": "Akas1950",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:2020-09-10.%E6%B7%A1%E8%B7%AF%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%B3%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%81%AE%E4%B8%98.jpg"
+},
 "enod": {
 "by": "Rsa",
 "lic": "CC BY-SA 3.0",
@@ -330,6 +379,12 @@
 "lic": "公有領域",
 "lu": "",
 "pg": "https://commons.wikimedia.org/wiki/File:New_Enoshima_Aquarium.JPG"
+},
+"expo": {
+"by": "663highland",
+"lic": "CC BY 2.5",
+"lu": "https://creativecommons.org/licenses/by/2.5/",
+"pg": "https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan01s3.jpg"
 },
 "ezo": {
 "by": "Peachkk",
@@ -372,6 +427,12 @@
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Fukuoka_City_Science_Museum_20171103-3.jpg"
+},
+"ftow": {
+"by": "陳 ポーハン",
+"lic": "CC BY 2.0",
+"lu": "https://creativecommons.org/licenses/by/2.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_2010-01-18.jpg"
 },
 "fuji": {
 "by": "Aimaimyi",
@@ -446,6 +507,12 @@
 "lu": "",
 "pg": "https://commons.wikimedia.org/wiki/File:Yokohama_Hakkeijima_Sea_Paradise.jpg"
 },
+"hamag": {
+"by": "妖精書士",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Yokohama_Science_Center-Dome.JPG"
+},
 "haqu": {
 "by": "663highland",
 "lic": "CC BY 2.5",
@@ -463,6 +530,12 @@
 "lic": "CC BY-SA 3.0",
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Harmony_Land_01.jpg"
+},
+"harv": {
+"by": "聖石大戦ぶぅぶぅ",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Harvest_Hill_%28Agriculture_park_in_Sakai%29.jpg"
 },
 "hawa": {
 "by": "Sakaori",
@@ -482,11 +555,24 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Himeji-central-park-entrance.JPG"
 },
+"higa": {
+"by": "Tomio344456",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Higashiyama_Zoo_%26_Botanical_Gardens_Main_Gate_%282%29%2C_Kameiri_Tashiro-cho_Chikusa_Ward_Nagoya_2021.jpg"
+},
 "hira": {
 "by": "Sakoppi",
 "lic": "CC BY 3.0",
 "lu": "https://creativecommons.org/licenses/by/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Kagoshima_City_Hirakawa_Zoological_Park_2.JPG"
+},
+"hirak": {
+"alt": "園區的摩天輪",
+"by": "Japan Maik",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Hirakata_Park.jpg"
 },
 "hita": {
 "by": "Miyuki Meinaka",
@@ -559,6 +645,12 @@
 "lic": "CC BY-SA 3.0",
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Kitakyusyu_museum_of_natural_history_and_human_history.JPG"
+},
+"inok": {
+"by": "ソバ",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Inokashira-Park-Zoo_Maingate.jpg"
 },
 "iowo": {
 "by": "At by At",
@@ -742,6 +834,12 @@
 "lu": "https://creativecommons.org/licenses/by/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Phoenix_zoological_garden.JPG"
 },
+"kod": {
+"by": "SANDO",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Kodomonokuni.JPG"
+},
 "kodo": {
 "by": "Taisyo",
 "lic": "CC BY 3.0",
@@ -832,6 +930,18 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Shirahamaaquarium.jpg"
 },
+"kyuh": {
+"by": "ノボホショコロトソ",
+"lic": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Kyushu_National_Museum_%E4%B9%9D%E5%B7%9E%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8_01.jpg"
+},
+"kzk": {
+"by": "wiki0001",
+"lic": "CC BY 3.0",
+"lu": "https://creativecommons.org/licenses/by/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Kizzania.jpg"
+},
 "kzo": {
 "by": "Kamigata0",
 "lic": "CC BY-SA 4.0",
@@ -898,6 +1008,12 @@
 "lu": "https://creativecommons.org/licenses/by/2.1/jp/",
 "pg": "https://commons.wikimedia.org/wiki/File:21st_Century_Museum_of_Contemporary_Art%2C_Kanazawa011.jpg"
 },
+"makai": {
+"by": "しんかわな",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Makainobokujo.jpg"
+},
 "mang": {
 "by": "Vanquish0",
 "lic": "CC BY-SA 3.0",
@@ -935,6 +1051,18 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Mibu-toysmuseum.jpg"
 },
+"mich": {
+"by": "掬茶",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Irodori-no-hiroba_of_Michinoku_Lakewood_National_Government_Park_20181007b.jpg"
+},
+"minc": {
+"by": "Bariston",
+"lic": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Minamichita_beach_land.jpg"
+},
 "misa": {
 "by": "663highland",
 "lic": "CC BY 2.5",
@@ -946,6 +1074,12 @@
 "lic": "CC BY-SA 3.0",
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%A8%E5%A4%A7%E9%B3%A5%E5%B1%85.JPG"
+},
+"miyaq": {
+"by": "Shigeru-a24",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:%E5%AE%AE%E5%B3%B6%E6%B0%B4%E6%97%8F%E9%A4%A8_Miyajima_Public_Aquarium.JPG"
 },
 "mizu": {
 "by": "ITA-ATU",
@@ -977,6 +1111,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Morioka_City_Children%27s_Science_Museum_1.jpg"
 },
+"moth": {
+"by": "Xser21",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A%E3%81%AE%E5%A4%A7%E8%A1%8C%E9%80%B2.jpg"
+},
 "mumi": {
 "by": "江戸村のとくぞう",
 "lic": "CC BY-SA 4.0",
@@ -1001,6 +1141,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Uenodoitsubunkamura.jpg"
 },
+"naga": {
+"by": "Hideyuki KAMON",
+"lic": "CC BY-SA 2.0",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Nagashima_spa_land_skyview.jpg"
+},
 "nagh": {
 "by": "Tokyo-Good",
 "lic": "CC BY-SA 4.0",
@@ -1012,6 +1158,12 @@
 "lic": "CC BY 4.0",
 "lu": "https://creativecommons.org/licenses/by/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Entrance_of_Namahage_Museum%2C_Oga%2C_Akita.JPG"
+},
+"naosk": {
+"by": "KENPEI",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Osaka_Museum_of_Natural_History1.jpg"
 },
 "naq": {
 "by": "Tomio344456",
@@ -1043,6 +1195,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Nagasaki_City_Dinosaur_Museum_20221024.jpg"
 },
+"nhp": {
+"by": "掬茶",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Northern_Horse_Park_20260703f.jpg"
+},
 "nif": {
 "by": "Dick Thomas Johnson",
 "lic": "CC BY 2.0",
@@ -1054,6 +1212,13 @@
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Nihondaira_zoo_06.jpg"
+},
+"niji": {
+"alt": "所在的淡路島公園",
+"by": "Mti",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Awaji_land_park_Hyogopref_fountain.JPG"
 },
 "ninj": {
 "by": "z tanuki",
@@ -1067,11 +1232,31 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:NIIGATA_SCIENCE_MUSEUM.JPG"
 },
+"nixe": {
+"by": "掬茶",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Nixe_Castle_of_Noboribetsu_Marine_Park_NIXE_20260822b.jpg"
+},
+"nobk": {
+"alt": "園內的棕熊",
+"by": "Kinden K",
+"lic": "CC BY-SA 2.0",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:%E3%81%AE%E3%81%BC%E3%82%8A%E3%81%B9%E3%81%A4%E3%82%AF%E3%83%9E%E7%89%A7%E5%A0%B41.jpg"
+},
 "noic": {
 "by": "Shoichi Masuhara",
 "lic": "CC BY 2.0",
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Noichi_zoo.jpg"
+},
+"noko": {
+"alt": "園內的油菜花田，遠方是志賀島",
+"by": "そらみみ",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Shikanoshima_Island_and_canola_field_in_Nokonoshima_Island_Park_21.jpg"
 },
 "nonh": {
 "by": "Alpsdake",
@@ -1091,6 +1276,12 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Nagoya_City_Science_Museum-March_2012.jpg"
 },
+"numa": {
+"by": "Taisyo",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Hiroshima_City_Transportation_Museum_2.jpg"
+},
 "oarai": {
 "by": "Y440",
 "lic": "CC BY-SA 3.0",
@@ -1102,6 +1293,13 @@
 "lic": "公有領域",
 "lu": "",
 "pg": "https://commons.wikimedia.org/wiki/File:Obihiro_ZOO.jpg"
+},
+"ocean": {
+"alt": "公園的中央大門廣場與伊江島",
+"by": "BehBeh",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:20080327Iejima%26KaiyohakuPark.jpg"
 },
 "ocha": {
 "by": "studio IRONY",
@@ -1121,11 +1319,25 @@
 "lu": "https://creativecommons.org/licenses/by/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Odawara_Castle_01.jpg"
 },
+"odori": {
+"alt": "從高處看大通公園",
+"by": "redlegsfan21",
+"lic": "CC BY-SA 2.0",
+"lu": "https://creativecommons.org/licenses/by-sa/2.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Odori_Park_%2815982613668%29.jpg"
+},
 "okaz": {
 "by": "Evelyn-rose",
 "lic": "CC0",
 "lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant",
 "pg": "https://commons.wikimedia.org/wiki/File:Higashi-Park-2015-summer.jpg"
+},
+"okiw": {
+"alt": "園內的玉泉洞鐘乳石洞",
+"by": "663highland",
+"lic": "CC BY 2.5",
+"lu": "https://creativecommons.org/licenses/by/2.5/",
+"pg": "https://commons.wikimedia.org/wiki/File:Gyokusendo_Nanjo_Okinawa_Japan03s3104.jpg"
 },
 "okz": {
 "by": "あばさー",
@@ -1225,11 +1437,24 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Mt.Kinka_Squirrel_Village.jpg"
 },
+"rokf": {
+"by": "663highland",
+"lic": "CC BY 2.5",
+"lu": "https://creativecommons.org/licenses/by/2.5/",
+"pg": "https://commons.wikimedia.org/wiki/File:Rokkosan_pasture02ps3000.jpg"
+},
 "ryu": {
 "by": "Tzu-hsun, Hsu",
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Okhotsk_Ryu-hyo_Museum.jpg"
+},
+"saga": {
+"alt": "小火車嵯峨站",
+"by": "オナガドリ",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:TOROCCO-ArashiyamaStation.JPG"
 },
 "saip": {
 "by": "ほくなん",
@@ -1249,11 +1474,29 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Tottori-Sakyu_Tottori_Japan.JPG"
 },
+"sangi": {
+"by": "Bariston",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Toyota_tecno_museum.jpg"
+},
 "saru": {
 "by": "あばさー",
 "lic": "公有領域",
 "lu": "",
 "pg": "https://commons.wikimedia.org/wiki/File:Kawaguchiko_Saru_Mawashi_Theater.JPG"
+},
+"sato": {
+"by": "Route275",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Sapporo_Satoland_center_house.jpg"
+},
+"sdsc": {
+"by": "掬茶",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Sendai_City_Science_Museum.jpg"
 },
 "seap": {
 "by": "Xjm91587",
@@ -1285,11 +1528,23 @@
 "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E8%B1%86%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%86%E3%83%B3%E5%85%AC%E5%9C%92.jpg"
 },
+"shiki": {
+"by": "Captain76",
+"lic": "公有領域",
+"lu": "",
+"pg": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98-01.JPG"
+},
 "shim": {
 "by": "キッコーマソ",
 "lic": "公有領域",
 "lu": "",
 "pg": "https://commons.wikimedia.org/wiki/File:Shimoda-Kaichu-Suizokukan.JPG"
+},
+"shin": {
+"by": "Punkssand",
+"lic": "CC0",
+"lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant",
+"pg": "https://commons.wikimedia.org/wiki/File:%E3%81%97%E3%81%AA%E3%81%8C%E3%82%8F%E6%B0%B4%E6%97%8F%E9%A4%A8.jpg"
 },
 "shiq": {
 "by": "Totti",
@@ -1321,17 +1576,36 @@
 "lu": "https://creativecommons.org/licenses/by/2.5/",
 "pg": "https://commons.wikimedia.org/wiki/File:131221_Shirarahama_Beach_Shirahama_Wakayama_pref_Japan09bs.jpg"
 },
+"shob": {
+"alt": "博物館所在的四谷消防署大樓",
+"by": "しんぎんぐきゃっと",
+"lic": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Yotsuya_Fire_Department_2026.jpg"
+},
 "shon": {
 "by": "Ryōmen-sukunaI",
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:GifuCaveTakayama.jpg"
 },
+"show": {
+"by": "Kakidai",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:2018_Showa_Memorial_Park_01.jpg"
+},
 "snoo": {
 "by": "NEO-NEED",
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Snoopy_Museum_Tokyo_%28Minamimachida%29_01.jpg"
+},
+"sole": {
+"by": "Yajirushi",
+"lic": "公有領域",
+"lu": "",
+"pg": "https://commons.wikimedia.org/wiki/File:Nagai_umi-no-te_park_soleil-no-oka_02.jpg"
 },
 "spai": {
 "by": "Yanajin33",
@@ -1521,6 +1795,19 @@
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Tokushima_Zoo_Main_Entrance.JPG"
 },
+"tomi": {
+"by": "Suicasmo",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Farm_Tomita_20140812-1.jpg"
+},
+"tonan": {
+"alt": "園內的椰子林步道",
+"by": "HKRMSK",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%8D%97%E6%A4%8D%E7%89%A9%E6%A5%BD%E5%9C%92-%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8%E8%B7%AF.JPG"
+},
 "totto": {
 "by": "世界淡水魚園水族館",
 "lic": "CC BY-SA 4.0",
@@ -1575,6 +1862,12 @@
 "lic": "CC BY-SA 4.0",
 "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Ferris_wheel_and_nemophila_in_Umino_Nakamichi_Seaside_Park.JPG"
+},
+"umek": {
+"by": "663highland",
+"lic": "CC BY-SA 4.0",
+"lu": "https://creativecommons.org/licenses/by-sa/4.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:250503_Suzaku-no-niwa_in_Umekoji_Park_Kyoto_Japan07s3.jpg"
 },
 "umi": {
 "by": "Kinori",
@@ -1661,6 +1954,12 @@
 "lu": "https://creativecommons.org/licenses/by/4.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:%E4%BD%90%E8%B3%80%E7%9C%8C%E7%AB%8B%E5%AE%87%E5%AE%99%E7%A7%91%E5%AD%A6%E9%A4%A8.jpg"
 },
+"yomi": {
+"by": "Rsa",
+"lic": "CC BY-SA 3.0",
+"lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Yomiuriland-20100411.jpg"
+},
 "yona": {
 "by": "663highland",
 "lic": "CC BY 2.5",
@@ -1709,5 +2008,12 @@
 "lic": "CC BY-SA 2.0",
 "lu": "https://creativecommons.org/licenses/by-sa/2.0/",
 "pg": "https://commons.wikimedia.org/wiki/File:Morioka_zoological_park%2C_Iwate%2C_Japan_%288718026331%29.jpg"
+},
+"zoor": {
+"alt": "園區外牆的長頸鹿雕像",
+"by": "Space Key",
+"lic": "CC BY 3.0",
+"lu": "https://creativecommons.org/licenses/by/3.0/",
+"pg": "https://commons.wikimedia.org/wiki/File:Zoorasia100403.JPG"
 }
 }
