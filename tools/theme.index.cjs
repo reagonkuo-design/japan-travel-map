@@ -44,20 +44,20 @@ const pts=s=>[...s.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);
 /* 篩選分組，以及「有這些景點就算」的自動標籤；新增景點時在這裡補代號 */
 const FG=[['天氣與年紀',['雨天','幼兒','學齡前','大小孩','出站就到','避暑']],['想看什麼',['動物','火車','恐龍','角色','科學館','飛機太空','古蹟','賞花']],['想玩什麼',['樂園','室內遊戲館','公園','農場','海邊玩水','玩雪','溫泉','手作']],['怎麼安排',['行程','省錢','自駕']]];
 const HAS=Object.fromEntries(Object.entries({
-科學館:'ssc kaha osm fsc nsm ksc mmt mirai saip mork spap tkba gshz chiky fdin ange nisc gifs biwa kodo kurs ehsc inoc splb ngdi ygin ksci kgsc seki misa',
+科學館:'ssc kaha osm fsc nsm ksc mmt mirai saip mork spap tkba gshz chiky fdin ange nisc gifs biwa kodo kurs ehsc inoc splb ngdi ygin ksci kgsc seki misa naosk sdsc hamag bando numa sangi',
 飛機太空:'tkba misa kohk airp kaka toko splb spap ygin',
-樂園:'puro ldt ldo tdl usj jung lgj asak mumi tobz seib nash lunp thom maru2 pal karo spai suzu lagu ghib ikom port omoo leom ehik huis gree harm kiji kdk lina hcen hak edow doits',
-室內遊戲館:'toy aso kids mori copal beni omoc hkod fks lpn lpd miraia comc iwak',
-公園:'taki moere uki ring toyos toko ande hita deer alps kura biwk momo toki asut bann famp amay floa yosh onuma',
-農場:'koiw yume ikah ring tkbo yone pine',
-海邊玩水:'hawa hkyu shls chic yona kabi aosh katu odai',
-溫泉:'dogo jigk hkyu hawa kusn ikah zao jigo',
+樂園:'puro ldt ldo tdl usj jung lgj asak mumi tobz seib nash lunp thom maru2 pal karo spai suzu lagu ghib ikom port omoo leom ehik huis gree harm kiji kdk lina hcen hak edow doits naga hirak yomi eiga minc cyc niji',
+室內遊戲館:'toy aso kids mori copal beni omoc hkod fks lpn lpd miraia comc iwak bigb kzk kzf',
+公園:'taki moere uki ring toyos toko ande hita deer alps kura biwk momo toki asut bann famp amay floa yosh onuma expo show ocean umek ohori kod sole akap mich odori',
+農場:'koiw yume ikah ring tkbo yone pine harv rokf makai moth engl sato nhp',
+海邊玩水:'hawa hkyu shls chic yona kabi aosh katu odai ocean sole',
+溫泉:'dogo jigk hkyu hawa kusn ikah zao jigo nobk',
 手作:'cny cno shiro oyat kzt ninj ring toyk',
-古蹟:'edow ninj hcas gor yosh shir senso todai izum miya ocha nama wara mats momo bika',
-賞花:'hita uki momo hana floa ikut ueno deer gor hcas toko',
-避暑:'shon akih ishd kuro karo nasa',
-大小孩:'team kzt usj edow jung snoo tkba yama hcas mmt',
-出站就到:'sumi chika krm lin fsc wara sunp ans chiz trm anf'}).map(([k,v])=>[k,new Set(v.split(' '))]));
+古蹟:'edow ninj hcas gor yosh shir senso todai izum miya ocha nama wara mats momo bika eiga',
+賞花:'hita uki momo hana floa ikut ueno deer gor hcas toko tomi shiki show noko denp',
+避暑:'shon akih ishd kuro karo nasa rokf tomi aoi shiki',
+大小孩:'team kzt usj edow jung snoo tkba yama hcas mmt kzk kzf tlf cyc',
+出站就到:'sumi chika krm lin fsc wara sunp ans chiz trm anf shob odori umek aqua higa'}).map(([k,v])=>[k,new Set(v.split(' '))]));
 /* 學齡前（3–6 歲）：景點從 2 到 4 歲開始適合，或寫明 1–5、3–10 歲這類範圍；這種景點占八成以上、至少 3 個，或頁面自己在 k 寫「學齡前」就算 */
 const PRE=a=>{const m=a.match(/(\d+)(?:–(\d+))?/);return m?m[2]?+m[1]<=3&&+m[2]>=5:+m[1]>=2&&+m[1]<=4:/0 歲到國小/.test(a)};
 module.exports=({TH,PREF,esc,pl,city})=>{
