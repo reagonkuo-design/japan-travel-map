@@ -188,7 +188,7 @@ const click=(b,d)=>{if(d.mpa){ask(d.mpa);return 1}const a=d.mp;if(!a)return 0;co
  else if(a==='tw'){t.w=d.k;t.lm={};if(d.k==='M'){t.v=pick(t);t.va=1}touch(t);opn='';re()}
  else if(a==='cfm'){t.cfm=1;day=0;opn='';touch(t);const n=left(t).length;msg=(n?`還有 ${n} 個地點沒有排進去，不會出現在手冊裡。`:'');X.go()}
  else if(a==='unc'){t.cfm=0;touch(t);re()}
- else if(a==='book'){const k=d.k==='kid';dlg.setAttribute('aria-label','旅遊手冊');dlg.innerHTML=`<h3>${k?'親子版':'成人版'}旅遊手冊</h3><p>這個功能還在製作中，目前還不能匯出。</p><p class="m">${k?'親子版會以蓋章區、畫畫區這類讓小朋友動手的頁面為主。':'成人版會以每天的行程和交通為主。'}在做好之前，可以先用「複製文字」。</p><div class="w"><button data-mp="x">關閉</button></div>`;dlg.open||dlg.showModal()}
+ else if(a==='book'){const go=()=>window.JPBook(d.k,t,X,{line,hotel,dateOf,wk,cty,wx,H_,hm,hr,eats,icOf:X.icOf});if(window.JPBook)go();else{const w=b.innerHTML;b.disabled=1;b.textContent='正在準備…';const q=document.createElement('script');q.src='book.js';q.onload=()=>{b.disabled=0;b.innerHTML=w;go()};q.onerror=()=>{b.disabled=0;b.textContent='沒有載入成功，再按一次';q.remove()};document.head.append(q)}}
  else if(a==='mid'){const e=t.i.find(z=>z.k===d.k),k=d.a;if(k==='R')e.rs=e.rs?0:1;else{const M={...(t.ml?.[i]||{})},on=b.getAttribute('aria-pressed')==='true',s=+d.s;M[k]=on?'no':hm(Math.round(Math.min(Math.max(k==='L'?720:1080,s+30),s+e.m-30)/15)*15);t.ml={...t.ml,[i]:M}}touch(t);re()}
  else if(a==='lm'){t.lm={...t.lm,[d.k]:d.a};if(d.a===wm(t,i))delete t.lm[d.k];touch(t);re()}
  else if(a==='own')own(t,i,d.a,d.k,'',d.s);
